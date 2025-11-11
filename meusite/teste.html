@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODS 16 - Paz, Justiça e Instituições Eficazes</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Quicksand", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header aprimorado */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(30, 80, 50, 0.95), rgba(144, 207, 132, 0.95));
+            backdrop-filter: blur(10px);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.3em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #fff;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero section melhorada */
+        .principal {
+            background: linear-gradient(135deg, rgba(10, 12, 16, 0.85) 0%, rgba(30, 80, 50, 0.75) 100%),
+                url(manos-diferentes-etnias-sosteniendo-simbolo-globo-dia-mundial-democracia_46383-2205.jpg);
+            height: 100vh;
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .principal h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            color: #fff;
+            font-family: "Poppins", sans-serif;
+            font-weight: 700;
+            text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .principal p {
+            font-size: 1.6em;
+            color: #90cf84;
+            font-weight: 500;
+            text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections com melhor espaçamento */
+        section {
+            padding: 80px 50px;
+            max-width: 100%;
+            margin: auto;
+        }
+
+        section h1 {
+            font-size: 2.5em;
+            color: #2d6a4f;
+            margin-bottom: 30px;
+            text-align: center;
+            font-family: "Poppins", sans-serif;
+            font-weight: 700;
+        }
+
+        section h2 {
+            font-size: 1.5em;
+            color: #3a7d5c;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        section p,
+        section li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* Seção Sobre melhorada */
+        #sobre {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .conteudo-sobre {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .conteudo-sobre img {
+            width: 350px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .conteudo-sobre img:hover {
+            transform: scale(1.05);
+        }
+
+        .texto-sobre {
+            flex: 1;
+        }
+
+        .texto-sobre h1 {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        /* Carrossel aprimorado */
+        #slide {
+            background: linear-gradient(135deg, #90cf84 0%, #b8e6ae 100%);
+            padding: 80px 50px;
+        }
+
+        .carrossel {
+            position: relative;
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0, 60, 30, 0.3);
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .btn-anterior,
+        .btn-proximo {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(45, 106, 79, 0.8);
+            border: none;
+            color: #fff;
+            font-size: 2em;
+            padding: 15px 20px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .btn-anterior:hover,
+        .btn-proximo:hover {
+            background: rgba(45, 106, 79, 0.95);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .btn-anterior {
+            left: 20px;
+        }
+
+        .btn-proximo {
+            right: 20px;
+        }
+
+        .indicadores {
+            text-align: center;
+            position: absolute;
+            bottom: 25px;
+            width: 100%;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            margin: 0 6px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot.ativo {
+            background-color: #2d6a4f;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .dot:hover {
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Cards de metas melhorados */
+        #metas {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e9e7e4 100%);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(144, 207, 132, 0.3);
+            border-color: #90cf84;
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .emoji {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .card h2 {
+            color: #2d6a4f;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1em;
+        }
+
+        /* Seções alternadas */
+        #importancia {
+            background: linear-gradient(135deg, #90cf84 0%, #a8dba0 100%);
+            color: #1a3a2b;
+        }
+
+        #importancia h1,
+        #importancia h2 {
+            color: #1a3a2b;
+        }
+
+        #dados {
+            background: #ffffff;
+        }
+
+        #dados li {
+            list-style: none;
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        #dados li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #90cf84;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        #ações {
+            background: linear-gradient(135deg, #90cf84 0%, #a8dba0 100%);
+            color: #1a3a2b;
+        }
+
+        #ações h1,
+        #ações h3 {
+            color: #1a3a2b;
+        }
+
+        #mudanças {
+            background: #ffffff;
+        }
+        #video{
+            background: linear-gradient(135deg, #f5f5f5 0%, #e9e7e4 100%);
+        }
+        iframe{
+            left: 5%;
+            position: relative;
+        }
+
+        #mudanças li {
+            list-style: none;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        #mudanças li:hover {
+            background: #e9f5e7;
+            transform: translateX(10px);
+        }
+
+        #mudanças li img {
+            flex-shrink: 0;
+        }
+
+        /* Cards de notícias melhorados */
+        #noticias {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e9e7e4 100%);
+        }
+
+        .card1-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card1 {
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .card1:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card1 img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card1-content {
+            padding: 25px;
+        }
+
+        .card1-content h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #2d6a4f;
+            line-height: 1.4;
+        }
+
+        .card1-content p {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+
+        .card1-content .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #90cf84, #7ab96e);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .card1-content .btn:hover {
+            background: linear-gradient(135deg, #7ab96e, #659858);
+            transform: scale(1.05);
+        }
+
+        #saibaMais {
+            background: linear-gradient(135deg, #90cf84 0%, #a8dba0 100%);
+            color: #1a3a2b;
+        }
+
+        #saibaMais h1,
+        #saibaMais h2 {
+            color: #1a3a2b;
+        }
+
+        /* Footer melhorado */
+        footer {
+            background: linear-gradient(135deg, #1a3a2b 0%, #2d6a4f 100%);
+            color: #90cf84;
+            text-align: center;
+            padding: 30px;
+            font-size: 1em;
+        }
+
+        #video iframe{
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+            left:25%;
+            width: 50%;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header {
+                padding: 0 20px;
+                height: auto;
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+
+            header h1 {
+                font-size: 1em;
+                margin-bottom: 10px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 0.85em;
+            }
+
+            .principal {
+                margin-top: 60px;
+            }
+
+            .principal h1 {
+                font-size: 2em;
+            }
+
+            .principal p {
+                font-size: 1.2em;
+            }
+
+            section {
+                padding: 60px 25px;
+            }
+
+            section h1 {
+                font-size: 2em;
+            }
+
+            .conteudo-sobre {
+                flex-direction: column;
+            }
+
+            .conteudo-sobre img {
+                width: 100%;
+            }
+
+            .slide img {
+                height: 300px;
+            }
+
+            .card1-container {
+                grid-template-columns: 1fr;
+            }
+
+        
+        }
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>PAZ, JUSTIÇA E INSTITUIÇÕES EFICAZES</h1>
+        <nav>
+            <a href="#sobre">Sobre</a>
+            <a href="#metas">Metas</a>
+            <a href="#importancia">Importância</a>
+            <a href="#ações">Ações</a>
+            <a href="#mudanças">Objetivo</a>
+            <a href="#saibaMais">Agenda 2030</a>
+            <a href="https://www.ipea.gov.br/ods/ods16.html" target="_blank">Saiba mais</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="principal">
+            <h1>ODS 16: Construindo um Futuro Justo e Pacífico</h1>
+            <p>A paz começa quando a justiça é para todos</p>
+        </div>
+    </main>
+
+    <section id="sobre">
+        <div class="conteudo-sobre">
+            <img src="./img/Objetivo_Desenvolvimento_Sustentável_16_PT.jpg" alt="Imagem representando o ODS 16">
+            <div class="texto-sobre">
+                <h1>O QUE É?</h1>
+                <p>O ODS 16, um dos 17 Objetivos de Desenvolvimento Sustentável da Agenda 2030 da ONU, busca promover a
+                    paz, garantir o acesso à justiça e fortalecer as instituições públicas. Em um mundo marcado por
+                    conflitos, corrupção e desigualdade, esse objetivo surge como um chamado global para construir
+                    sociedades mais seguras, justas e democráticas, onde todas as pessoas tenham voz e direitos
+                    respeitados.</p>
+                <p>O ODS 16 se baseia em metas que buscam garantir a harmonia e a equidade social.</p>
+                <p>É considerado o alicerce dos demais objetivos da Agenda 2030. Sem paz, é impossível garantir educação
+                    de qualidade. Sem justiça, não há igualdade de gênero. Sem instituições fortes, a pobreza e a
+                    corrupção continuam crescendo. Por isso, a construção de um futuro sustentável começa com a
+                    consolidação da paz e da confiança nas instituições.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="slide">
+        <div class="carrossel">
+            <div class="slides">
+                <div class="slide active">
+                    <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1200&q=60"
+                        alt="Justiça e Instituições">
+                </div>
+                <div class="slide">
+                    <img src="cnne-205560-serbia-europe-migrants.jpg" alt="Paz e segurança">
+                </div>
+                <div class="slide">
+                    <img src="unnamed.jpg" alt="Comunidade e igualdade">
+                </div>
+            </div>
+            <button class="btn-anterior"></button>
+            <button class="btn-proximo"></button>
+            <div class="indicadores">
+                <span class="dot ativo"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <section id="metas">
+        <h1>PRINCIPAIS METAS</h1>
+        <div class="container">
+            <div class="card">
+                <div class="emoji">🕊️</div>
+                <h2>Reduzir a Violência</h2>
+                <p>Reduzir todas as formas de violência e crime, promovendo segurança e paz para todas as pessoas e
+                    comunidades.</p>
+            </div>
+            <div class="card">
+                <div class="emoji">⚖️</div>
+                <h2>Acesso à Justiça</h2>
+                <p>Assegurar o acesso à justiça de forma igualitária, com atenção especial aos grupos mais vulneráveis e
+                    marginalizados.</p>
+            </div>
+            <div class="card">
+                <div class="emoji">🚫💰</div>
+                <h2>Combate à Corrupção</h2>
+                <p>Combater a corrupção e o suborno, fortalecendo a transparência e a confiança entre governo e
+                    cidadãos.</p>
+            </div>
+            <div class="card">
+                <div class="emoji">🏛️</div>
+                <h2>Instituições Fortes</h2>
+                <p>Criar instituições eficazes, responsáveis e inclusivas em todos os níveis, garantindo justiça e
+                    representatividade.</p>
+            </div>
+            <div class="card">
+                <div class="emoji">🗳️</div>
+                <h2>Leis Justas e Participação</h2>
+                <p>Garantir leis justas e incentivar a participação social, permitindo que todos contribuam nas decisões
+                    que afetam suas vidas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="importancia">
+        <h1>QUAL SUA IMPORTÂNCIA?</h1>
+        <h2>Garantir direitos humanos, fortalecer a democracia e criar bases sólidas para o desenvolvimento sustentável.
+        </h2>
+        <p>Sua importância está no fato de que a paz e a justiça são condições básicas para o bem-estar humano e o
+            progresso social. Em locais onde há violência, corrupção e desigualdade, os direitos das pessoas são
+            violados, a democracia enfraquece e o desenvolvimento fica estagnado.</p>
+        <p>O ODS 16 atua diretamente nesses desafios, incentivando a criação de leis mais justas, o combate à corrupção,
+            a transparência nas decisões públicas e o fortalecimento da cidadania. Com instituições fortes e
+            responsáveis, as pessoas passam a confiar no governo, a participar mais das decisões e a viver em ambientes
+            seguros e inclusivos.</p>
+    </section>
+
+    <section id="dados">
+        <h1>Dados que mostram a urgência do ODS 16</h1>
+        <li>Em 2023, cerca de 75,9 milhões de pessoas sofreram deslocamento interno (ou seja: foram forçadas a sair de
+            suas casas mas permaneceram no próprio país) em função de violência ou conflito.</li>
+        <li>Em 2024, o número global de pessoas forçados a fugir de suas casas — seja internamente ou para outro país —
+            ultrapassou 122 milhões.</li>
+        <li>De acordo com o Transparency International, o índice global de percepção de corrupção (CPI) permanece em 43
+            pontos (num máximo possível de 100 pontos, em que 100 = "sem corrupção percebida"). Ou seja: mais de
+            dois-terços dos países têm pontuação abaixo de 50, o que indica níveis sérios de corrupção.</li>
+        <li>No Brasil, por exemplo, o país obteve uma pontuação de 34/100 no CPI 2024, ocupando a 107ª posição entre 180
+            países — abaixo da média global.</li>
+        <li>Sobre violência letal: o relatório das Nações Unidas mostra que o "índice global de homicídios intencionais"
+            caiu de 5,9 por 100000 pessoas (em 2015) para 5,2 por 100 000 em 2023 — mas isso não será suficiente para
+            alcançar a meta da Agenda 2030 se continuar nessa velocidade.</li>
+    </section>
+
+    <section id="noticias">
+        <h1>NOTÍCIAS RELACIONADAS</h1>
+        <div class="card1-container">
+            <div class="card1">
+                <img src="https://img.nsctotal.com.br/wp-content/uploads/2025/10/Numero-de-mortes-por-megaoperacao-do-RJ-chega-a-128-.jpg"
+                    alt="Operação no RJ">
+                <div class="card1-content">
+                    <h3>Mortos em megaoperação no RJ: governo confirma 121 óbitos, 4 policiais e 117 suspeitos</h3>
+                    <p>Por g1 Rio - 29/10/2025 12h04</p>
+                    <a href="https://g1.globo.com/rj/rio-de-janeiro/noticia/2025/10/29/atualizacao-numero-mortos-operacao-rio-de-janeiro.ghtml"
+                        class="btn" target="_blank">Saiba mais</a>
+                </div>
+            </div>
+            <div class="card1">
+                <img src="image-51.png" alt="Governo do Ceará">
+                <div class="card1-content">
+                    <h3>Governo do Ceará desenvolve 33 programas objetivando paz, justiça e instituições eficazes,
+                        conforme ações dos ODS 16</h3>
+                    <p>Governo do Ceará - 27 de dezembro de 2022</p>
+                    <a href="https://www.ceara.gov.br/2022/12/27/governo-do-ceara-desenvolve-33-programas-objetivando-paz-justica-e-instituicoes-eficazes-conforme-acoes-dos-ods-16/"
+                        class="btn" target="_blank">Saiba mais</a>
+                </div>
+            </div>
+            <div class="card1">
+                <img src="ap25307474903508.avif" alt="ONU">
+                <div class="card1-content">
+                    <h3>Guerra no Sudão: milhares fogem para campos superlotados após massacre de grupo paramilitar</h3>
+                    <p>Por Associated Press
+
+08/11/2025 16h56  Atualizado há 3 dias</p>
+                    <a href=https://g1.globo.com/mundo/noticia/2025/11/08/guerra-no-sudao-milhares-fogem-para-campos-superlotados-apos-grupo-paramilitar-promover-massacre.ghtml
+                        class="btn" target="_blank">Saiba mais</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ações">
+        <h1>AÇÕES QUE JÁ ESTÃO SENDO FEITAS</h1>
+        <h2>Diversas organizações e países têm desenvolvido ações inspiradoras para alcançar o ODS 16.</h2>
+        <p>A ONU e ONGs locais investem em projetos de mediação de conflitos, combate à violência de gênero e promoção
+            da transparência pública.</p>
+        <p>Programa "Construindo a Paz Sustentável" (Peacebuilding): Ajuda países em processo de reconstrução
+            pós-guerra, fortalecendo a governança e o Estado de Direito.</p>
+        <p>Alto Comissariado das Nações Unidas para os Direitos Humanos (ACNUDH): Monitora violações de direitos
+            humanos, oferece apoio técnico a governos e promove a implementação de leis mais justas e inclusivas.</p>
+        <p>Convenção da ONU contra a Corrupção (UNCAC): Estabelece diretrizes globais para que os países previnam,
+            detectem e punam práticas corruptas.</p>
+        <h3>Curiosidades</h3>
+        <p>No Brasil, também há avanços importantes relacionados ao ODS 16, tanto em políticas públicas quanto em
+            projetos sociais e iniciativas cidadãs.</p>
+        <p>Alguns exemplos:</p>
+        <p>O país participa da Estratégia Nacional de Combate à Corrupção e à Lavagem de Dinheiro (ENCCLA), que reúne
+            órgãos públicos e instituições financeiras para reforçar a transparência e punir crimes financeiros.</p>
+        <p>O Conselho Nacional de Justiça (CNJ) promove o programa "Justiça 4.0", que usa tecnologia para agilizar
+            processos e ampliar o acesso da população à Justiça.</p>
+        <p>Diversas ONGs e projetos sociais trabalham com mediação de conflitos e educação para a paz, ensinando jovens
+            e comunidades a resolver problemas por meio do diálogo.</p>
+        <p>Programas como o "Brasil Mais Transparente" incentivam estados e municípios a abrirem seus dados e combaterem
+            o mau uso de recursos públicos.</p>
+    </section>
+
+    <section id="mudanças">
+        <h1>CAMINHO PARA MUDANÇA</h1>
+        <h2>Todos nós podemos contribuir para um mundo mais justo e pacífico.</h2>
+        <h3>Alguns exemplos:</h3>
+        <li>
+            <img src="./img/parar-a-violencia (1).png" alt="" width="60px">
+            <div>
+                <strong>Participação em campanhas de conscientização sobre violência e segurança:</strong> Promover
+                ações que visem reduzir a violência e aumentar a segurança nas comunidades. Iniciativas de paz e
+                justiça: Contribuir para projetos que promovam a paz e a justiça social, como programas de reintegração
+                social e apoio a organizações não governamentais.
+            </div>
+        </li>
+        <Li>
+            <p> <img src="./img/justica-social (2).png" alt="" width="60px"> Iniciativas de paz e justiça: Contribuir
+                para projetos que promovam a paz e a justiça social, como programas de
+                reintegração social e apoio a organizações não governamentais.</p>
+        </Li>
+
+        <li>
+            <img src="./img/em-formacao.png" alt="" width="60px">
+            <div>
+                <strong>Ação do acesso à informação:</strong> Apoiar ações que visem garantir o acesso à informação e
+                proteger as liberdades fundamentais.
+            </div>
+        </li>
+        <li>
+            <img src="./img/broto.png" alt="" width="60px">
+            <div>
+                <strong>Fortalecimento de instituições:</strong> Participar de iniciativas que visem fortalecer
+                instituições públicas e privadas, promovendo a transparência e a responsabilidade.
+            </div>
+        </li>
+        <li>
+            <img src="./img/colaboracao.png" alt="" width="60px">
+            <div>
+                <strong>Contribuição para a redução da pobreza e exclusão:</strong> Apoiar ações que visem reduzir a
+                pobreza e a exclusão social, promovendo a inclusão e a igualdade de oportunidades.
+            </div>
+        </li>
+         <h2>Essas ações podem ser realizadas em casa, no trabalho, nas escolas e nas comunidades, e são essenciais para
+            alcançar os objetivos de desenvolvimento sustentável.</h2>
+    </section>
+    <section id="video">
+        <iframe width="500" height="500" src="https://www.youtube.com/embed/BWf-eARnf6U?si=YwTohbT0kICwk5zp"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
+
+    <section id="saibaMais">
+        <h1>O QUE É A "AGENDA 2030"?</h1>
+        <h2>A Agenda 2030 é o compromisso do presente com as gerações do futuro!</h2>
+        <p>A Agenda 2030 para o Desenvolvimento Sustentável é um plano de ação global criado em 2015 pela Organização
+            das Nações Unidas (ONU). Ela reúne 193 países comprometidos em transformar o mundo até o ano de 2030, por
+            meio de 17 Objetivos de Desenvolvimento Sustentável (ODS) que abordam temas como pobreza, educação,
+            igualdade, meio ambiente, paz e justiça.</p>
+        <p>Além de fazer uma breve menção aos outros ODS de alguma forma.</p>
+        <p>Entre esses objetivos, o ODS 16 ocupa um papel fundamental, pois trata da paz, justiça e instituições
+            eficazes — elementos essenciais para que todos os outros ODS possam ser alcançados. Sem sociedades pacíficas
+            e sem confiança nas instituições, não é possível garantir educação de qualidade, igualdade social, nem
+            desenvolvimento econômico sustentável.</p>
+        <p>A Agenda 2030 propõe, portanto, que cada país, cidade e cidadão colabore para a construção de um mundo mais
+            inclusivo, justo e seguro. Cumprir o ODS 16 é um passo decisivo para que a Agenda 2030 se torne realidade e
+            o planeta avance rumo a um futuro mais humano e equilibrado.</p>
+    </section>
+
+    <footer>
+        <p>© 2025 RPV - Feito com dedicação para um mundo melhor</p>
+    </footer>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const btnProximo = document.querySelector('.btn-proximo');
+        const btnAnterior = document.querySelector('.btn-anterior');
+        let indice = 0;
+
+        function mostrarSlide(n) {
+            slides.forEach((slide, i) => {
+                slide.style.transform = `translateX(-${n * 100}%)`;
+                dots[i].classList.toggle('ativo', i === n);
+            });
+        }
+
+        btnProximo.addEventListener('click', () => {
+            indice = (indice + 1) % slides.length;
+            mostrarSlide(indice);
+        });
+
+        btnAnterior.addEventListener('click', () => {
+            indice = (indice - 1 + slides.length) % slides.length;
+            mostrarSlide(indice);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                indice = i;
+                mostrarSlide(indice);
+            });
+        });
+
+        // Auto-play a cada 6 segundos
+        setInterval(() => {
+            indice = (indice + 1) % slides.length;
+            mostrarSlide(indice);
+        }, 6000);
+
+        // Smooth scroll para navegação
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 70;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
